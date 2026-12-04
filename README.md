@@ -48,18 +48,30 @@ A unified academic and career readiness prototype implementing the first two mod
 
 ---
 
-## Quick Start
+## Quick Start (Recommended — One Command)
 
-### 1. Backend (FastAPI)
+On **Windows** (creates `backend\.venv`, installs dependencies, creates `backend\.env`, and launches both servers):
+
+```powershell
+.\start.bat
+```
+*(Or in PowerShell: `.\start.ps1`. On **macOS/Linux**: `chmod +x start.sh && ./start.sh`.)*
+
+Then edit `backend/.env` and add your `GEMINI_API_KEY` or `OMNIROUTE_API_KEY`, and open `http://localhost:5173`.
+
+---
+
+### Manual Setup
+
+#### 1. Backend (FastAPI)
 
 ```powershell
 cd backend
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 copy .env.example .env
-# Edit .env and set either GEMINI_API_KEY=... OR OMNIROUTE_API_KEY=... (plus OMNIROUTE_BASE_URL / OMNIROUTE_MODEL)
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+# Edit .env and set either GEMINI_API_KEY=... OR OMNIROUTE_API_KEY=...
+.\.venv\Scripts\python.exe run.py
 ```
 
 API docs will be available at `http://127.0.0.1:8000/docs`.

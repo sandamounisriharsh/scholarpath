@@ -6,9 +6,11 @@ from typing import List
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+
 
 class Settings(BaseSettings):
-    """Application settings loaded from environment variables or .env file."""
+    """Application settings loaded from backend/.env or environment variables."""
 
     # Provider selection: "auto" (uses Gemini if GEMINI_API_KEY set, else OmniRoute if OMNIROUTE_API_KEY set),
     # "gemini", or "omniroute"
@@ -29,16 +31,31 @@ class Settings(BaseSettings):
     database_path: str = "./data/skillbridge.db"
     storage_dir: str = "./data/storage"
     faiss_index_dir: str = "./data/faiss"
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origins: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:5174,http://127.0.0.1:5174,"
+        "http://localhost:3000,http://127.0.0.1:3000"
+    )
 
     default_student_id: str = "default-student"
     default_student_name: str = "Alex Student"
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(str(BACKEND_DIR / ".env"), ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+    def _resolve_backend_path(self, raw_path: str) -> str:
+        p = Path(raw_path)
+        if not p.is_absolute():
+            p = (BACKEND_DIR / p).resolve()
+        return str(p)
+
+    def model_post_init(self, __context) -> None:
+        self.database_path = self._resolve_backend_path(self.database_path)
+        self.storage_dir = self._resolve_backend_path(self.storage_dir)
+        self.faiss_index_dir = self._resolve_backend_path(self.faiss_index_dir)
 
     @property
     def active_provider(self) -> str:

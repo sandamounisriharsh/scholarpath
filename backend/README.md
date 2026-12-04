@@ -17,8 +17,7 @@ FastAPI backend for **SkillBridge AI** (2-Agent MVP: Academic RAG Assistant + Re
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 copy .env.example .env
 ```
 
@@ -37,10 +36,10 @@ Edit `.env` and configure either provider:
   OMNIROUTE_EMBEDDING_MODEL=gemini/gemini-embedding-2
   ```
 
-Start the API server:
+Start the API server (using `run.py` inside `.venv` avoids global Python package conflicts and `uvicorn.exe` blocks):
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+.\.venv\Scripts\python.exe run.py
 ```
 
 Running tests:
