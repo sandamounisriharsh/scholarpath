@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import math
 import re
@@ -364,8 +365,146 @@ class OmniRouteClientWrapper:
         return [self.embed_text(t, title=title, task_type=task_type) for t in texts]
 
 
+class DemoLLMClient:
+    """Offline demo provider (LLM_PROVIDER=demo) for testing without OmniRoute or API keys."""
+
+    provider_name = "demo"
+    model = "offline-demo"
+    embedding_model = "local-hash-768"
+
+    def __init__(self, embedding_dim: int = 768) -> None:
+        self.embedding_dim = embedding_dim
+
+    @property
+    def is_configured(self) -> bool:
+        return True
+
+    def generate_text(
+        self,
+        prompt: str,
+        system_instruction: Optional[str] = None,
+        previous_interaction_id: Optional[str] = None,
+        temperature: float = 0.2,
+    ) -> Tuple[str, Optional[str]]:
+        context_section = prompt.split("STUDENT QUESTION:")[0]
+        sources = re.findall(r"\[Source \d+:\s*([^,\]]+),\s*([^,\]]+),\s*chunk \d+\]\s*\n([^\n]+)", context_section)
+        if not sources:
+            return (
+                "### Direct Answer\nRunning in offline demo mode (`LLM_PROVIDER=demo`). No matching study passages were found.\n",
+                f"demo-{uuid.uuid4().hex[:10]}",
+            )
+        top_file, top_loc, top_line = sources[0]
+        bullets = "\n".join(
+            f"- **{fname.strip()} ({loc.strip()}):** {snippet.strip()[:180]} [{fname.strip()}, {loc.strip()}]"
+            for fname, loc, snippet in sources[:3]
+        )
+        answer = (
+            f"### Direct Answer\n"
+            f"Based on your uploaded materials (offline demo mode), the closest relevant passage is in **{top_file.strip()}** [{top_file.strip()}, {top_loc.strip()}].\n\n"
+            f"### Key Details\n{bullets}"
+        )
+        return answer, f"demo-{uuid.uuid4().hex[:10]}"
+
+    def generate_structured(
+        self,
+        prompt: str,
+        response_model: Type[T],
+        system_instruction: Optional[str] = None,
+        temperature: float = 0.1,
+    ) -> T:
+        from app.db.models import BulletRewrite, ResumeLLMReport, ScoreBreakdown, SkillItem
+
+        if response_model is not ResumeLLMReport:
+            raise RuntimeError(f"Offline demo mode does not support schema {response_model.__name__}.")
+
+        jd_part = ""
+        resume_part = ""
+        if "JOB DESCRIPTION:" in prompt and "CANDIDATE RESUME" in prompt:
+            jd_part = prompt.split("JOB DESCRIPTION:", 1)[1].split("CANDIDATE RESUME", 1)[0]
+            resume_part = prompt.split("CANDIDATE RESUME", 1)[1]
+
+        common_skills = [
+            "Python", "FastAPI", "SQL", "PostgreSQL", "SQLite", "React", "JavaScript",
+            "TypeScript", "Docker", "Kubernetes", "Git", "AWS", "GCP", "Java", "C++",
+            "Machine Learning", "PyTorch", "REST API", "HTML", "CSS",
+        ]
+        jd_lower = jd_part.lower()
+        res_lower = resume_part.lower()
+
+        matched: List[SkillItem] = []
+        missing: List[SkillItem] = []
+        for skill in common_skills:
+            if skill.lower() in jd_lower:
+                if skill.lower() in res_lower:
+                    matched.append(
+                        SkillItem(skill=skill, importance="high", evidence_or_note="Mentioned in resume text.")
+                    )
+                else:
+                    missing.append(
+                        SkillItem(skill=skill, importance="high", evidence_or_note="Listed in JD but not found in resume.")
+                    )
+
+        total = len(matched) + len(missing)
+        fit = int(round((len(matched) / total) * 100)) if total else 72
+        fit = max(35, min(95, fit))
+
+        sample_line = next(
+            (ln.strip() for ln in resume_part.splitlines() if len(ln.strip()) > 30 and ":" not in ln[:15]),
+            "Worked on technical projects listed in resume.",
+        )
+        report = ResumeLLMReport(
+            job_fit_score=fit,
+            score_breakdown=ScoreBreakdown(
+                skills_match=fit,
+                experience_relevance=min(95, fit + 4),
+                ats_readiness=78,
+            ),
+            matched_skills=matched[:8],
+            missing_skills=missing[:8],
+            keyword_recommendations=[m.skill for m in missing[:5]],
+            ats_warnings=["Running in offline demo mode (LLM_PROVIDER=demo); set GEMINI_API_KEY for full AI evaluation."],
+            bullet_rewrites=[
+                BulletRewrite(
+                    original_bullet=sample_line[:160],
+                    suggested_rewrite=sample_line[:160],
+                    reason="Preserved original statement in offline demo mode without inventing metrics.",
+                )
+            ],
+            summary=f"Offline demo review found {len(matched)} matched and {len(missing)} missing skills from the job description. Configure GEMINI_API_KEY in backend/.env for full AI feedback.",
+        )
+        return report  # type: ignore[return-value]
+
+    def embed_text(
+        self,
+        text: str,
+        title: Optional[str] = None,
+        task_type: str = "document",
+    ) -> List[float]:
+        vec = [0.0] * self.embedding_dim
+        tokens = re.findall(r"[a-z0-9]+", f"{title or ''} {text}".lower())
+        if not tokens:
+            vec[0] = 1.0
+            return vec
+        for tok in tokens:
+            digest = hashlib.sha256(tok.encode("utf-8")).digest()
+            idx = int.from_bytes(digest[:4], "big") % self.embedding_dim
+            sign = 1.0 if digest[4] % 2 == 0 else -1.0
+            vec[idx] += sign
+        return _l2_normalize(vec)
+
+    def embed_texts(
+        self,
+        texts: List[str],
+        title: Optional[str] = None,
+        task_type: str = "document",
+    ) -> List[List[float]]:
+        return [self.embed_text(t, title=title, task_type=task_type) for t in texts]
+
+
 def create_llm_client(settings: Settings):
-    """Instantiate the configured LLM & embedding client (Gemini or OmniRoute)."""
+    """Instantiate the configured LLM & embedding client (Gemini, OmniRoute, or offline Demo)."""
+    if settings.active_provider == "demo":
+        return DemoLLMClient(embedding_dim=settings.embedding_dim)
     if settings.active_provider == "omniroute":
         return OmniRouteClientWrapper(
             api_key=settings.omniroute_api_key,

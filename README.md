@@ -57,7 +57,12 @@ On **Windows** (creates `backend\.venv`, installs dependencies, creates `backend
 ```
 *(Or in PowerShell: `.\start.ps1`. On **macOS/Linux**: `chmod +x start.sh && ./start.sh`.)*
 
-Then edit `backend/.env` and add your `GEMINI_API_KEY` or `OMNIROUTE_API_KEY`, and open `http://localhost:5173`.
+Then edit `backend/.env` with **one** of these options (OmniRoute is **not** required):
+- **Option A — Direct Gemini API (Recommended):** Set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY=<key from https://aistudio.google.com/api-keys>`
+- **Option B — Offline Demo Mode (No key or OmniRoute needed):** Set `LLM_PROVIDER=demo`
+- **Option C — OmniRoute Gateway (Optional):** Set `LLM_PROVIDER=omniroute` and `OMNIROUTE_API_KEY=<key>`
+
+Then open `http://localhost:5173`.
 
 ---
 

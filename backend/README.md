@@ -21,13 +21,17 @@ python -m venv .venv
 copy .env.example .env
 ```
 
-Edit `.env` and configure either provider:
-- **Google Gemini API:**
+Edit `.env` and choose **one** provider (OmniRoute is completely optional):
+- **Google Gemini API (No OmniRoute needed — Recommended):**
   ```env
   LLM_PROVIDER=gemini
-  GEMINI_API_KEY=<your-key>
+  GEMINI_API_KEY=<your-key-from-aistudio.google.com>
   ```
-- **OmniRoute Gateway:**
+- **Offline Demo Mode (No API key or OmniRoute needed):**
+  ```env
+  LLM_PROVIDER=demo
+  ```
+- **OmniRoute Gateway (Optional, only if running OmniRoute locally):**
   ```env
   LLM_PROVIDER=omniroute
   OMNIROUTE_API_KEY=<your-key>

@@ -60,6 +60,8 @@ class Settings(BaseSettings):
     @property
     def active_provider(self) -> str:
         choice = self.llm_provider.strip().lower()
+        if choice in {"demo", "mock"}:
+            return "demo"
         if choice in {"gemini", "omniroute"}:
             return choice
         if self.omniroute_api_key.strip() and not self.gemini_api_key.strip():

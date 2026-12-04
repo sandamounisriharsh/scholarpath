@@ -7,7 +7,29 @@ import httpx
 
 from app.config import Settings
 from app.db.models import ResumeLLMReport
-from app.services.gemini_client import OmniRouteClientWrapper, create_llm_client
+from app.services.gemini_client import DemoLLMClient, OmniRouteClientWrapper, create_llm_client
+
+
+def test_create_llm_client_demo_mode():
+    settings = Settings(llm_provider="demo", gemini_api_key="", omniroute_api_key="")
+    client = create_llm_client(settings)
+    assert isinstance(client, DemoLLMClient)
+    assert client.is_configured is True
+
+    vec = client.embed_text("Python FastAPI")
+    assert len(vec) == settings.embedding_dim
+    ans, tid = client.generate_text(
+        "[Source 1: notes.md, Intro, chunk 0]\nPython FastAPI powers the backend.\n\nSTUDENT QUESTION:\nWhat powers the backend?"
+    )
+    assert "notes.md" in ans
+    assert tid is not None
+
+    rep = client.generate_structured(
+        "JOB DESCRIPTION:\nRequires Python and Kubernetes.\nCANDIDATE RESUME (r.txt):\nBuilt Python services.",
+        response_model=ResumeLLMReport,
+    )
+    assert any(s.skill == "Python" for s in rep.matched_skills)
+    assert any(s.skill == "Kubernetes" for s in rep.missing_skills)
 
 
 def test_create_llm_client_auto_selects_omniroute():
