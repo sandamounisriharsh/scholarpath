@@ -1,0 +1,82 @@
+# SkillBridge AI — 2-Agent MVP
+
+A unified academic and career readiness prototype implementing the first two modules of **SkillBridge AI**:
+
+1. **Academic AI Assistant (RAG)** — Upload study materials (`.pdf`, `.docx`, `.txt`, `.md`), chunk with page/section metadata, embed via Google Gemini `gemini-embedding-2`, index locally with FAISS (`IndexFlatIP`), and answer student questions strictly from retrieved passages with inline citations.
+2. **AI Resume & Job-Fit Analyzer** — Upload a resume (`.pdf`, `.docx`, `.txt`) + target job description, run deterministic ATS structural checks + semantic embedding similarity + `gemini-3.8-flash` structured JSON analysis (`job_fit_score`, `matched_skills`, `missing_skills`, `ats_warnings`, and non-hallucinated `bullet_rewrites`).
+3. **Shared Student Skill Profile** — Persists student target roles, verified skills, open/in-progress/resolved skill gaps, and cross-agent study recommendations linking job-fit gaps back to indexed study materials.
+
+---
+
+## Project Structure
+
+```text
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── dependencies.py
+│   │   ├── db/
+│   │   │   ├── database.py
+│   │   │   └── models.py
+│   │   ├── services/
+│   │   │   ├── document_parser.py
+│   │   │   ├── gemini_client.py
+│   │   │   └── skill_profile.py
+│   │   ├── agents/
+│   │   │   ├── academic_rag.py
+│   │   │   └── resume_analyzer.py
+│   │   └── routers/
+│   │       ├── academic.py
+│   │       ├── resume.py
+│   │       └── profile.py
+│   ├── tests/
+│   ├── requirements.txt
+│   └── .env.example
+└── frontend/
+    ├── index.html
+    ├── package.json
+    ├── vite.config.js
+    └── src/
+        ├── App.jsx
+        ├── api/client.js
+        └── components/
+            ├── AcademicAssistant.jsx
+            ├── ResumeAnalyzer.jsx
+            └── SkillProfile.jsx
+```
+
+---
+
+## Quick Start
+
+### 1. Backend (FastAPI)
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env
+# Edit .env and set either GEMINI_API_KEY=... OR OMNIROUTE_API_KEY=... (plus OMNIROUTE_BASE_URL / OMNIROUTE_MODEL)
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+API docs will be available at `http://127.0.0.1:8000/docs`.
+
+### 2. Frontend (React + Vite)
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser. Vite proxies `/api/*` and `/health` to `http://127.0.0.1:8000`.
+
+### 3. Running Automated Tests
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m pytest tests -v
+```
