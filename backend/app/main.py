@@ -54,6 +54,7 @@ def create_app(
     @app.get("/health", tags=["Health"])
     def health_check() -> dict:
         container = app.state.container
+        container.sync_env_if_changed()
         index_stats = container.academic_agent.get_index_stats(
             student_id=active_settings.default_student_id
         )

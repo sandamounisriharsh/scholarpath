@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     default_student_name: str = "Alex Student"
 
     model_config = SettingsConfigDict(
-        env_file=(str(BACKEND_DIR / ".env"), ".env"),
+        env_file=str(BACKEND_DIR / ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -78,8 +78,14 @@ class Settings(BaseSettings):
         Path(self.faiss_index_dir).mkdir(parents=True, exist_ok=True)
 
 
-@lru_cache
-def get_settings() -> Settings:
+@lru_cache(maxsize=4)
+def _load_settings_cached(env_mtime_ns: int) -> Settings:
     settings = Settings()
     settings.ensure_directories()
     return settings
+
+
+def get_settings() -> Settings:
+    env_file = BACKEND_DIR / ".env"
+    mtime_ns = env_file.stat().st_mtime_ns if env_file.exists() else 0
+    return _load_settings_cached(mtime_ns)
