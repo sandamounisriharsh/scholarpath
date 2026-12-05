@@ -83,7 +83,7 @@ export default function HomePage({
           />
         </section>
       ) : (
-        <section className="panel workflow-strip" aria-label="How SkillBridge works">
+        <section className="panel workflow-strip" aria-label="How ScholarPath works">
           <div className="between" style={{ marginBottom: "0.75rem" }}>
             <h2 className="section-title">How it works in 3 simple steps</h2>
             <button

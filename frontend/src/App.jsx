@@ -11,8 +11,8 @@ import {
 } from "./components/Icons.jsx";
 import ResumeAnalyzer from "./components/ResumeAnalyzer.jsx";
 
-const TOKEN_STORAGE_KEY = "skillbridge_token";
-const DEMO_STORAGE_KEY = "skillbridge_demo";
+const TOKEN_STORAGE_KEY = "scholarpath_token";
+const DEMO_STORAGE_KEY = "scholarpath_demo";
 const DEFAULT_STUDENT_ID = "default-student";
 
 const WORKSPACE_TABS = [
@@ -118,7 +118,7 @@ export default function App() {
               onClick={() => setActivePage("home")}
             >
               <BrandMark size={20} />
-              <span>SkillBridge</span>
+              <span>ScholarPath</span>
             </button>
 
             <nav className="tabs" role="tablist" aria-label="Navigation">

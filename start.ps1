@@ -38,11 +38,11 @@ if (-not (Test-Path $NodeModules)) {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
-Write-Host "Starting SkillBridge AI backend on http://127.0.0.1:8000 ..."
+Write-Host "Starting ScholarPath backend on http://127.0.0.1:8000 ..."
 $BackendProc = Start-Process -FilePath $VenvPython -ArgumentList (Join-Path $Root "backend\run.py") -PassThru -NoNewWindow
 
 try {
-    Write-Host "Starting SkillBridge AI frontend on http://localhost:5173 ..."
+    Write-Host "Starting ScholarPath frontend on http://localhost:5173 ..."
     npm --prefix (Join-Path $Root "frontend") run dev
 }
 finally {

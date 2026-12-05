@@ -253,7 +253,7 @@ export default function SkillProfile({
           {profile.recommendations.length === 0 ? (
             <div className="stack-sm">
               <p className="muted" style={{ margin: 0 }}>
-                Once you have open skill gaps, SkillBridge automatically checks if your uploaded study notes already cover them.
+                Once you have open skill gaps, ScholarPath automatically checks if your uploaded study notes already cover them.
               </p>
               {onNavigateToAcademic && (
                 <div>

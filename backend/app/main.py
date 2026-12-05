@@ -26,8 +26,8 @@ def create_app(
         yield
 
     fastapi_kwargs = {
-        "title": "SkillBridge AI API",
-        "description": "SkillBridge AI: Academic RAG Assistant + Resume & Job-Fit Analyzer with Shared Student Skill Profile",
+        "title": "ScholarPath API",
+        "description": "ScholarPath: Academic RAG Assistant + Resume & Job-Fit Analyzer with Shared Student Skill Profile",
         "version": "0.1.0",
         "lifespan": lifespan,
     }

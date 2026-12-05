@@ -1,6 +1,6 @@
-# SkillBridge AI — Backend API & Frontend Integration Guide
+# ScholarPath — Backend API & Frontend Integration Guide
 
-FastAPI backend for **SkillBridge AI** (2-Agent MVP: Academic RAG Assistant + Resume & Job-Fit Analyzer + Shared Student Skill Profile).
+FastAPI backend for **ScholarPath** (Academic RAG Assistant + Resume & Job-Fit Analyzer + Shared Student Skill Profile).
 
 ---
 

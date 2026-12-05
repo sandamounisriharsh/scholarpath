@@ -34,7 +34,7 @@ from app.services.skill_profile import SkillProfileService
 logger = logging.getLogger(__name__)
 
 
-ACADEMIC_SYSTEM_INSTRUCTION = """You are SkillBridge AI's Academic AI Assistant.
+ACADEMIC_SYSTEM_INSTRUCTION = """You are ScholarPath's Academic AI Assistant.
 Your task is to help students understand their uploaded study materials accurately and clearly.
 
 STRICT GROUNDING RULES:

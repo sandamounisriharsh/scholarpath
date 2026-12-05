@@ -4,13 +4,20 @@ export function BrandMark({ size = 20 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        d="M4 17C4 12 8 8 12 8C16 8 20 12 20 17"
-        stroke="#e5a93c"
+        d="M4 18L10.5 11.5L14.5 14.5L20 7"
+        stroke="#0f766e"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M15.5 7H20V11.5"
+        stroke="#d97706"
         strokeWidth="2.2"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <path d="M3 17H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="12" cy="5.5" r="1.8" fill="#e5a93c" />
+      <circle cx="4" cy="18" r="2" fill="#0f766e" />
     </svg>
   );
 }

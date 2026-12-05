@@ -21,7 +21,7 @@ from app.services.gemini_client import GeminiClientWrapper
 from app.services.skill_profile import SkillProfileService
 
 
-RESUME_SYSTEM_INSTRUCTION = """You are SkillBridge AI's Resume & Job-Fit Analyzer.
+RESUME_SYSTEM_INSTRUCTION = """You are ScholarPath's Resume & Job-Fit Analyzer.
 Analyze the student's resume against the target job description objectively and constructively.
 
 STRICT GROUNDING & ANTI-HALLUCINATION RULES:

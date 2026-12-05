@@ -1,1 +1,1 @@
-"""Test suite for SkillBridge AI backend."""
+"""Test suite for ScholarPath backend."""

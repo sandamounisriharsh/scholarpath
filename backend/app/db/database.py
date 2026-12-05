@@ -84,7 +84,7 @@ def utc_now_iso() -> str:
 
 
 class Database:
-    """Lightweight SQLite wrapper for SkillBridge AI."""
+    """Lightweight SQLite wrapper for ScholarPath."""
 
     def __init__(self, db_path: str) -> None:
         self.db_path = db_path

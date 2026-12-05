@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     omniroute_model: str = "auto/best-fast"
     omniroute_embedding_model: str = "gemini/gemini-embedding-2"
 
-    database_path: str = "./data/skillbridge.db"
+    database_path: str = "./data/scholarpath.db"
     storage_dir: str = "./data/storage"
     faiss_index_dir: str = "./data/faiss"
     cors_origins: str = (

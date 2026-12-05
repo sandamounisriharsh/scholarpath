@@ -1,1 +1,1 @@
-"""AI Agent modules for SkillBridge AI."""
+"""AI Agent modules for ScholarPath."""

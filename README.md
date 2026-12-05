@@ -1,6 +1,6 @@
-# SkillBridge AI — 2-Agent MVP
+# ScholarPath — Study & Career Readiness Platform
 
-A unified academic and career readiness prototype implementing the first two modules of **SkillBridge AI**:
+A unified academic and career readiness platform implementing two core AI modules:
 
 1. **Academic AI Assistant (RAG)** — Upload study materials (`.pdf`, `.docx`, `.txt`, `.md`), chunk with page/section metadata, embed via Google Gemini `gemini-embedding-2`, index locally with FAISS (`IndexFlatIP`), and answer student questions strictly from retrieved passages with inline citations.
 2. **AI Resume & Job-Fit Analyzer** — Upload a resume (`.pdf`, `.docx`, `.txt`) + target job description, run deterministic ATS structural checks + semantic embedding similarity + `gemini-3.8-flash` structured JSON analysis (`job_fit_score`, `matched_skills`, `missing_skills`, `ats_warnings`, and non-hallucinated `bullet_rewrites`).

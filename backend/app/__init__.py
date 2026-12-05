@@ -1,1 +1,1 @@
-"""SkillBridge AI backend package."""
+"""ScholarPath backend package."""
