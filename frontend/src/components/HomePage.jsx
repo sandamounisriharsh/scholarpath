@@ -1,5 +1,5 @@
 import React from "react";
-import { BookIcon, CompassIcon, FileCheckIcon, MicIcon } from "./Icons.jsx";
+import { BookIcon, FileCheckIcon } from "./Icons.jsx";
 import SkillProfile from "./SkillProfile.jsx";
 
 export default function HomePage({
@@ -111,10 +111,9 @@ export default function HomePage({
         </section>
       )}
 
-      <section className="stack-sm" aria-label="All Modules">
+      <section className="stack-sm" aria-label="Workspace Tools">
         <div className="between">
           <h2 className="section-title">Workspace Tools</h2>
-          <span className="muted">2 active tools · 2 upcoming modules</span>
         </div>
 
         <div className="feature-grid">
@@ -158,50 +157,6 @@ export default function HomePage({
                 onClick={() => onNavigate(signedIn ? "resume" : "login")}
               >
                 {signedIn ? "Open Resume Review →" : "Sign in to use →"}
-              </button>
-            </div>
-          </div>
-
-          <div className="panel module-card">
-            <div className="between">
-              <span className="module-icon soon">
-                <CompassIcon size={17} />
-              </span>
-              <span className="badge-soon">Coming soon</span>
-            </div>
-            <h3 className="section-title">Career Mentor</h3>
-            <p className="muted" style={{ margin: 0 }}>
-              Personalized career path suggestions, learning roadmaps, and practical project ideas tailored to your profile.
-            </p>
-            <div style={{ marginTop: "auto", paddingTop: "0.35rem" }}>
-              <button
-                type="button"
-                className="btn-link"
-                onClick={() => onNavigate(signedIn ? "career" : "login")}
-              >
-                {signedIn ? "Preview Career Mentor →" : "Sign in to preview →"}
-              </button>
-            </div>
-          </div>
-
-          <div className="panel module-card">
-            <div className="between">
-              <span className="module-icon soon">
-                <MicIcon size={17} />
-              </span>
-              <span className="badge-soon">Coming soon</span>
-            </div>
-            <h3 className="section-title">Interview Simulator</h3>
-            <p className="muted" style={{ margin: 0 }}>
-              Practice role-specific mock interviews based on your resume with adaptive follow-up questions and feedback.
-            </p>
-            <div style={{ marginTop: "auto", paddingTop: "0.35rem" }}>
-              <button
-                type="button"
-                className="btn-link"
-                onClick={() => onNavigate(signedIn ? "interview" : "login")}
-              >
-                {signedIn ? "Preview Interview Prep →" : "Sign in to preview →"}
               </button>
             </div>
           </div>

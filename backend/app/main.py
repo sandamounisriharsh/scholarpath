@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import Settings, get_settings
 from app.dependencies import build_container
-from app.routers import academic, auth, career, interview, profile, resume
+from app.routers import academic, auth, profile, resume
 
 
 def create_app(
@@ -76,8 +76,6 @@ def create_app(
     app.include_router(auth.router)
     app.include_router(academic.router)
     app.include_router(resume.router)
-    app.include_router(career.router)
-    app.include_router(interview.router)
     app.include_router(profile.router)
     return app
 

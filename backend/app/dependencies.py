@@ -5,8 +5,6 @@ from dataclasses import dataclass, field
 from fastapi import Request
 
 from app.agents.academic_rag import AcademicRAGAgent
-from app.agents.career_mentor import CareerMentorAgent
-from app.agents.interview_simulator import InterviewSimulatorAgent
 from app.agents.resume_analyzer import ResumeAnalyzerAgent
 from app.config import BACKEND_DIR, Settings, get_settings
 from app.db.database import Database
@@ -31,8 +29,6 @@ class AppContainer:
     skill_profile: SkillProfileService
     academic_agent: AcademicRAGAgent
     resume_agent: ResumeAnalyzerAgent
-    career_mentor_agent: CareerMentorAgent
-    interview_agent: InterviewSimulatorAgent
     _has_gemini_override: bool = False
     _env_mtime_ns: int = field(default_factory=_current_env_mtime_ns)
 
@@ -50,8 +46,6 @@ class AppContainer:
         self.gemini = new_client
         self.academic_agent.gemini = new_client
         self.resume_agent.gemini = new_client
-        self.career_mentor_agent.gemini = new_client
-        self.interview_agent.gemini = new_client
 
 
 def build_container(
@@ -80,16 +74,6 @@ def build_container(
         gemini=gemini,
         skill_profile=skill_profile,
     )
-    career_mentor_agent = CareerMentorAgent(
-        db=db,
-        gemini=gemini,
-        skill_profile=skill_profile,
-    )
-    interview_agent = InterviewSimulatorAgent(
-        db=db,
-        gemini=gemini,
-        skill_profile=skill_profile,
-    )
     return AppContainer(
         settings=settings,
         db=db,
@@ -98,8 +82,6 @@ def build_container(
         skill_profile=skill_profile,
         academic_agent=academic_agent,
         resume_agent=resume_agent,
-        career_mentor_agent=career_mentor_agent,
-        interview_agent=interview_agent,
         _has_gemini_override=gemini_override is not None,
     )
 

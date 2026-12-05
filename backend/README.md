@@ -417,26 +417,3 @@ Updates a skill gap's learning status.
 3. In the Academic Q&A chat UI, store `interaction_id` from `POST /api/academic/ask` and send it as `previous_interaction_id` on follow-up turns; clear it when the user starts a new thread.
 4. When `POST /api/resume/analyze` succeeds, refresh `GET /api/resume/history` and `GET /api/profile` so newly discovered skill gaps and matched skills appear immediately.
 
----
-
-## 9. Collaborator Extension Slots (Agents 3 & 4)
-
-The codebase already wires placeholder agents, FastAPI routers, dependency injection (`app/dependencies.py`), and frontend tabs for the remaining two SkillBridge AI modules:
-
-### Agent 3 — AI Career Mentor & Placement Assistant
-- **Agent Logic:** `app/agents/career_mentor.py` (`CareerMentorAgent`)
-- **Router:** `app/routers/career.py` (`/api/career/*`)
-- **Starter Endpoints:**
-  - `GET /api/career/status` — returns scaffold status (`200 OK`)
-  - `POST /api/career/roadmap` — placeholder returning `501` until implemented
-- **Frontend Slot:** `frontend/src/components/CareerMentor.jsx`
-
-### Agent 4 — AI Interview Simulator
-- **Agent Logic:** `app/agents/interview_simulator.py` (`InterviewSimulatorAgent`)
-- **Router:** `app/routers/interview.py` (`/api/interview/*`)
-- **Starter Endpoints:**
-  - `GET /api/interview/status` — returns scaffold status (`200 OK`)
-  - `POST /api/interview/start` & `POST /api/interview/answer` — placeholders returning `501` until implemented
-- **Frontend Slot:** `frontend/src/components/InterviewSimulator.jsx`
-
-Both agents receive `db` (`Database`), `gemini` (active `GeminiClientWrapper` or `OmniRouteClientWrapper` with `generate_text`, `generate_structured`, `embed_text`), and `skill_profile` (`SkillProfileService`) automatically via `AppContainer`.

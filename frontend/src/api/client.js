@@ -128,12 +128,3 @@ export function updateSkillGapStatus(gapId, status) {
     body: JSON.stringify({ status }),
   });
 }
-
-// Agent 3 (Career Mentor) & Agent 4 (Interview Simulator) Scaffolds
-export function getCareerMentorStatus() {
-  return request("/api/career/status");
-}
-
-export function getInterviewSimulatorStatus() {
-  return request("/api/interview/status");
-}

@@ -2,17 +2,13 @@ import React, { useEffect, useState } from "react";
 import { getCurrentUser, getHealth } from "./api/client.js";
 import AcademicAssistant from "./components/AcademicAssistant.jsx";
 import AuthPage from "./components/AuthPage.jsx";
-import CareerMentor from "./components/CareerMentor.jsx";
 import HomePage from "./components/HomePage.jsx";
 import {
   BookIcon,
   BrandMark,
-  CompassIcon,
   FileCheckIcon,
   HomeIcon,
-  MicIcon,
 } from "./components/Icons.jsx";
-import InterviewSimulator from "./components/InterviewSimulator.jsx";
 import ResumeAnalyzer from "./components/ResumeAnalyzer.jsx";
 
 const TOKEN_STORAGE_KEY = "skillbridge_token";
@@ -23,8 +19,6 @@ const WORKSPACE_TABS = [
   { id: "home", label: "Home", Icon: HomeIcon },
   { id: "academic", label: "Study Assistant", Icon: BookIcon },
   { id: "resume", label: "Resume Review", Icon: FileCheckIcon },
-  { id: "career", label: "Career Mentor", Icon: CompassIcon },
-  { id: "interview", label: "Interview Prep", Icon: MicIcon },
 ];
 
 export default function App() {
@@ -90,7 +84,7 @@ export default function App() {
   }
 
   function handleNavigate(target) {
-    if (["academic", "resume", "career", "interview", "profile"].includes(target) && !user && !isDemo) {
+    if (["academic", "resume", "profile"].includes(target) && !user && !isDemo) {
       setActivePage("login");
       return;
     }
@@ -222,20 +216,6 @@ export default function App() {
               <ResumeAnalyzer
                 studentId={activeStudentId}
                 onAnalysisComplete={handleDataUpdated}
-              />
-            )}
-
-            {activePage === "career" && signedIn && (
-              <CareerMentor
-                studentId={activeStudentId}
-                onNavigateToProfile={() => handleNavigate("profile")}
-              />
-            )}
-
-            {activePage === "interview" && signedIn && (
-              <InterviewSimulator
-                studentId={activeStudentId}
-                onNavigateToResume={() => setActivePage("resume")}
               />
             )}
           </>
